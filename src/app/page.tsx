@@ -1,7 +1,5 @@
+import { YearScheduler } from "@/components/year-scheduler";
+
 export default function Home() {
-  return (
-    <main>
-      <div>Hello world!</div>
-    </main>
-  );
+  return <YearScheduler />;
 }

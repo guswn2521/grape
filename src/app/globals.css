@@ -1,1 +1,64 @@
 @import "tailwindcss";
+
+:root {
+  --background: #fff5fa;
+  --foreground: #402735;
+  --panel: rgba(255, 255, 255, 0.76);
+  --panel-strong: rgba(255, 252, 254, 0.92);
+  --line: rgba(255, 255, 255, 0.82);
+  --rose-100: #fff0f6;
+  --rose-200: #ffd6e4;
+  --rose-300: #f6a9c4;
+  --rose-400: #ea7fa7;
+  --rose-500: #cb628a;
+  --lavender: #ddd8ff;
+  --peach: #ffd9c8;
+  --mint: #d8efe6;
+  --butter: #f9ecb8;
+  --ink-soft: #7f6070;
+  --shadow: rgba(158, 90, 120, 0.18);
+  --font-display-custom: var(--font-display), "Iowan Old Style", "Times New Roman", serif;
+  --font-body-custom: var(--font-body), "Avenir Next", "Apple SD Gothic Neo", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body-custom);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(246, 169, 196, 0.48), transparent 28%),
+    radial-gradient(circle at top right, rgba(221, 216, 255, 0.52), transparent 34%),
+    linear-gradient(180deg, #fff6fb 0%, #fff9fd 46%, #fff4f9 100%);
+  color: var(--foreground);
+  font-family: var(--font-body-custom);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display-custom);
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgba(234, 127, 167, 0.28);
+}
