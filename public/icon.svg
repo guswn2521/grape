@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#fff9f6"/>
+      <stop offset="1" stop-color="#ffe4eb"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#a4ca80"/>
+      <stop offset="1" stop-color="#60985e"/>
+    </linearGradient>
+    <radialGradient id="purple" cx=".35" cy=".24" r=".82">
+      <stop stop-color="#d2a8eb"/>
+      <stop offset=".56" stop-color="#ae78cf"/>
+      <stop offset="1" stop-color="#8953b4"/>
+    </radialGradient>
+    <g id="berry">
+      <circle r="60" fill="url(#purple)" stroke="#794ba4" stroke-width="5"/>
+      <path d="M-40-12Q-35-33-14-38" stroke="#f5ddff" stroke-width="12" opacity=".75" stroke-linecap="round" fill="none"/>
+    </g>
+  </defs>
+  <path fill="url(#cream)" d="M0 0H512V512H0Z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M256 182Q271 123 215 82" stroke="#628b54" stroke-width="22" fill="none"/>
+    <path d="M249 148C269 71 340 70 388 94C360 166 303 174 249 148Z" fill="url(#leaf)" stroke="#578554" stroke-width="6"/>
+    <path d="M255 146Q292 126 340 111" stroke="#578554" stroke-width="7" fill="none"/>
+    <use href="#berry" x="256" y="373"/>
+    <use href="#berry" x="201" y="289"/>
+    <use href="#berry" x="311" y="289"/>
+    <use href="#berry" x="149" y="202"/>
+    <use href="#berry" x="363" y="202"/>
+    <use href="#berry" x="256" y="213"/>
+    <path d="M231 209v6m50-6v6m-39 10q14 19 28 0" stroke="#4b2a56" stroke-width="8" fill="none"/>
+    <path d="M218 225h8m60 0h8" stroke="#ffaec7" stroke-width="9"/>
+  </g>
+</svg>

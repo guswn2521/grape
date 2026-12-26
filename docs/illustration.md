@@ -1,0 +1,7 @@
+# 첫 화면의 포도 일러스트
+
+내장 이미지 생성 도구로 제작하고 웹에서 사용할 수 있도록 WebP로 저장했습니다. 앱은 `public/grapes.webp`를 사용합니다.
+
+## 생성 요청문
+
+Use case: illustration-story. Asset type: a single gorgeous full-bleed vertical 4:5 gouache illustration for a Korean daily habit journal. This is ONLY the background picture, absolutely no writing on it. In the lower middle of the page a cute large plump bunch of 12 round, juicy lavender-purple grapes with a single happy smiling face (two shiny brown eyes and tiny mouth and pink blush across the whole bunch), fresh jade-green leaves on top and one curly vine. It sits at rest on a small green hillside. Little white and yellow daisies and pink flower tufts, wild grasses, soft layers of receding pastel hills reaching the left and right edges, tiny gold four-point sparkles around it, one little pale yellow butterfly, a few tiny white wispy clouds near edges. Luminous soft pink peach and warm cream sky. Composition crucial: the upper 40 percent is empty blush pink sky as negative space for later typography. The entire grape character including leaves is centered at 50% x, 67% y and fills about 53% width, occupies from 40% down to 90% of total height, it's the focal point. Rich bright purple grapes with some highlights and pigment variation. Charming fine hand-painted textured edges with tiny colored pencil details, cute yet polished modern Korean stationery design, springy and cheerful, very light soft painterly grain. Edge to edge, no border, no letters, no text, no speech balloons, no extra characters, no UI.

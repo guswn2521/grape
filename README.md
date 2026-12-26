@@ -1,34 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 오늘도 한 알
 
-## Getting Started
+하루에 한 번, 실천한 습관을 포도알로 기록하는 한국어 웹 앱입니다. Next.js 16과 React 19를 사용합니다. 계정이나 별도 데이터베이스 없이 브라우저에 기록합니다.
 
-First, run the development server:
+## 처음 사용하기
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+1. **오늘**에서 습관 이름을 입력하거나 추천 항목을 선택합니다. 매일, 평일, 직접 선택 중 하나를 고릅니다. 예를 들어 주 3회 운동은 월·수·금으로 설정할 수 있습니다.
+2. 색을 고르고 **첫 포도송이 만들기**를 누릅니다. 시작일을 펼치면 오늘 이전의 날짜와 선택적인 종료일도 지정할 수 있습니다.
+3. **오늘 포도알 채우기**를 누릅니다. 채운 날은 체크 표시와 글자로도 확인할 수 있습니다. 잘못 누른 경우 알림의 **되돌리기**를 사용합니다.
+4. **달력**에서 습관과 달을 고르고 놓친 날을 기록합니다. 미래 날짜와 쉬는 날에는 새 기록을 추가할 수 없습니다. 습관의 반복 요일을 바꾸면 월별 목표는 다시 계산되고 이미 채운 날짜와 색은 유지됩니다.
+5. **포도밭**에서 연도와 습관을 고릅니다. 월을 누르면 해당 달력으로 이동합니다. **이미지 저장**은 열두 달을 1200×1580 PNG로 내보냅니다. 여러 습관의 합계가 월 31회를 넘으면 포도알은 비율을 나타내고 숫자는 실제 횟수를 표시합니다.
+
+한 습관에는 하루 한 번만 기록됩니다. 이달의 목표는 시작일과 종료일을 포함해 실천하기로 한 날의 수입니다. 완료한 기록은 연속 실천이 끊겨도 남습니다. 종료된 습관은 **오늘 → 지난 습관**에서 확인하고 종료일을 지워 이어갈 수 있습니다.
+
+## 기록 보호와 복원
+
+기록은 현재 기기와 브라우저의 접속 주소에 저장됩니다. 주소, 포트, 사용자 프로필 또는 홈 화면 앱의 저장 공간이 달라지면 기록이 따로 보일 수 있습니다. 브라우저 데이터 삭제나 기기 변경 전에 **설정 → 백업 저장**으로 JSON 파일을 보관하세요. PNG 파일은 감상용입니다.
+
+- 이전 포도 스케줄러와 같은 주소에서 열면 월별 제목과 색칠한 날짜를 월 단위 습관으로 자동 이전합니다. 원본 키 `ek-grape-scheduler-v1`은 변경하지 않습니다. 새 기록은 `ek-grape-scheduler-v2`에 저장합니다.
+- **파일 불러오기**는 이전 버전과 현재 버전의 JSON을 검사합니다. **교체하고 복원**을 누르면 현재 기록 전체가 백업 내용으로 바뀝니다. 기존 자료와 합쳐지지 않습니다.
+- 설정의 **마지막 변경 되돌리기**는 같은 화면을 새로고침하기 전 최근 한 번의 변경을 취소합니다. 습관 삭제와 백업 복원 직전에는 별도 자동 백업 한 개를 남깁니다. **삭제·복원 전 기록 불러오기**에서 확인할 수 있습니다.
+- 손상된 기록은 자동으로 교체하지 않습니다. **원본 저장**으로 파일을 보관한 뒤 정상 백업을 복원하세요. 임시 기록 안내가 보이면 창을 닫기 전에 백업을 받으세요. 여러 창에서 동시에 같은 기록을 수정하지 않는 것이 좋습니다.
+
+## 설치와 오프라인
+
+HTTPS 주소 또는 이 컴퓨터의 로컬 미리보기에서 처음 한 번은 온라인으로 엽니다. 설정에 **인터넷이 없어도 기록할 수 있어요**가 표시된 뒤에는 다시 열 때도 오프라인으로 사용할 수 있습니다. 설치 가능한 브라우저에서 **앱 설치하기**를 누르거나 iPhone Safari의 공유 메뉴에서 **홈 화면에 추가**를 선택합니다.
+
+## 로컬 실행
+
+Node.js 22.13 이상과 pnpm 10 환경에서 확인했습니다. 개발 중에는 다음 명령으로 엽니다.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+오프라인 사용을 시험하려면 정적 파일과 오프라인 캐시 목록을 함께 생성한 뒤 미리보기 서버를 엽니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm build
+pnpm start
+```
 
-## Learn More
+기본 미리보기는 http://127.0.0.1:3000/ 입니다. 포트를 유지하려면 같은 값으로 실행합니다. 예를 들어 `PORT=48321 pnpm start`는 http://127.0.0.1:48321/ 에서 엽니다. 다시 빌드한 경우 미리보기 서버도 재시작하세요.
 
-To learn more about Next.js, take a look at the following resources:
+GitHub Pages 배포는 기존 워크플로에서 `PAGES_BASE_PATH`를 지정하고 `pnpm build`의 결과물인 `out/`을 게시합니다. 개발 서버에서는 서비스 워커를 등록하지 않습니다.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 검증
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`pnpm test`는 이전 데이터 변환, 날짜와 반복 요일, 중복 기록 방지, 백업 유효성 및 저장 실패를 검사합니다. `pnpm lint`로 코드를 확인하고 `pnpm build`에서 타입과 정적 출력을 확인합니다. 브라우저에서 반복해 볼 항목은 [사용성 확인표](docs/usability.md)에 정리했습니다.

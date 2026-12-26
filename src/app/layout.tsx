@@ -1,32 +1,29 @@
-import type { Metadata } from "next";
-import { Gowun_Batang, Noto_Sans_KR } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { OfflineSetup } from "@/components/install";
 import "./globals.css";
 
-const gowunBatang = Gowun_Batang({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-display",
-});
-
-const notoSans = Noto_Sans_KR({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-body",
-});
+const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
-  title: "포도 스케줄러",
-  description: "파스텔 핑크 톤으로 하루를 채워가는 연간 포도 스케줄러",
+  title: "오늘도 한 알",
+  description: "하루에 한 알씩, 작은 습관으로 나만의 포도밭을 키워요.",
+  manifest: base + "/manifest.webmanifest",
+  icons: { icon: base + "/icon.svg", apple: base + "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "오늘도 한 알", statusBarStyle: "default" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#fff9f6",
+  viewportFit: "cover",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" className={`${gowunBatang.variable} ${notoSans.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+    <html lang="ko">
+      <body>
+        {children}
+        <OfflineSetup />
+      </body>
     </html>
   );
 }
