@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { isDue, monthStats, shiftDay, toggleDay, weekday, WEEKDAY_LABELS, type Habit } from "@/lib/scheduler";
+import { downloads } from "@/lib/downloads";
 import { HabitForm, scheduleLabel } from "./habit-form";
 import { Calendar, summary, Vineyard } from "./history";
 import { Grapes } from "./grapes";
@@ -74,11 +75,11 @@ function TodayCard({ habit, today, toggle, edit, calendar }: {
 }
 
 function Journal() {
-  const { journal, today, toast, setToast, commit, undo } = useJournal();
+  const { journal, lan, today, toast, setToast, commit, undo } = useJournal();
   const { store, previous, error, damaged } = journal;
   const { habits } = store;
   const [tab, setTab] = useState<Tab>("today");
-  const [panel, setPanel] = useState<Panel>();
+  const [panel, setPanel] = useState<Panel | undefined>(lan.code && !lan.token ? "settings" : undefined);
   const [chosen, setChosen] = useState("");
   const [month, setMonth] = useState<string>();
   const [editError, setEditError] = useState("");
@@ -159,10 +160,18 @@ function Journal() {
                 onClick={() => navigate(key)}><Icon name={key}/>{tabs[key]}</button>
             )}
           </nav>
-          <button className="round settings-button" aria-label="설정" onClick={() => setPanel("settings")}><Icon name="settings" size={23}/></button>
+          <div className="site-tools">
+            {lan.role === "standalone" && <a className="install-link" href={downloads.guide}>
+              <Icon name="download" size={18}/>다운로드
+            </a>}
+            <button className="round settings-button" aria-label="설정" onClick={() => setPanel("settings")}><Icon name="settings" size={23}/></button>
+          </div>
         </div>
       </header>
       <main>
+        {lan.role !== "standalone" && <button className="lan-chip" onClick={() => setPanel("settings")}>
+          <Icon name="lock" size={15}/>{lan.role === "pc" ? "아이폰 연결" : "내 PC"} · {lan.label}<Icon name="next" size={14}/>
+        </button>}
         {error && <div className="warning" role="alert">{error}
           <button className="text-action" onClick={() => setPanel("settings")}>백업과 복원</button>
         </div>}
@@ -179,7 +188,7 @@ function Journal() {
               <HabitForm first today={today} onSave={save}/>
             </div>
           </section>
-          <button className="privacy" onClick={() => setPanel("settings")}><Icon name="lock" size={15}/>이 브라우저에만 저장돼요 · 백업과 복원</button>
+          <button className="privacy" onClick={() => setPanel("settings")}><Icon name="lock" size={15}/>{lan.token ? "우리 집 PC와 동기화 · 백업과 복원" : "이 브라우저에만 저장돼요 · 백업과 복원"}</button>
         </> : tab === "today" ? <>
           <div className="today-head">
             <div>
@@ -210,9 +219,14 @@ function Journal() {
         : <div className="surface blank"><Logo/><h1>나의 달력</h1><p>습관을 만들면 날짜별로 기록할 수 있어요.</p>
           <button className="primary" onClick={() => navigate("today")}>첫 습관 만들기</button>
         </div>}
+        {lan.role === "standalone" && <aside className="home-downloads" aria-label="기기별 다운로드">
+          <a href={downloads.windows} download><Icon name="download" size={17}/>윈도우 프로그램</a>
+          <a href={downloads.shortcut} download><Icon name="download" size={17}/>아이폰 단축어</a>
+          <a href={downloads.guide}>설치 방법<Icon name="next" size={15}/></a>
+        </aside>}
       </main>
       {panel && <Dialog title={panel === "settings" ? "설정" : panel === "add" ? "새 습관 만들기" : "습관 수정"} close={close}>
-        {panel === "settings" ? <Settings store={store} damaged={damaged} today={today}
+        {panel === "settings" ? <Settings lan={lan} store={store} damaged={damaged} today={today}
           undo={previous ? () => { undo(); close(); } : undefined}
           restore={data => {
             if (!commit(data, "백업을 복원했어요.", true)) return false;

@@ -50,8 +50,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/pnpm-lock.yaml') }}-
 
-      - name: Build with Next.js
-        run: pnpm build
+      - name: Build Windows package and Pages downloads
+        run: pnpm build:pages
         env:
           PAGES_BASE_PATH: ${{ steps.setup_pages.outputs.base_path }}
 

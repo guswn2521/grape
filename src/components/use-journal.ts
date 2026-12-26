@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { dateKey, LEGACY_KEY, parseStore, STORAGE_KEY, writeStore, type Store } from "@/lib/scheduler";
 
+import { useLan } from "./use-lan";
+
 const empty: Store = { version: 2, habits: [] };
 const failed = "이 기기에 저장하지 못했어요. 새로고침 전에 설정에서 백업을 받아 주세요.";
 
-type Journal = {
+export type Journal = {
   store: Store;
   baseline: string | null;
   error?: string;
@@ -48,6 +50,7 @@ function persist(journal: Journal, protect = false): Journal {
 
 export function useJournal() {
   const [journal, setJournal] = useState(loadJournal);
+  const lan = useLan(journal, setJournal);
   const [toast, setToast] = useState("");
   const [today, setToday] = useState(() => dateKey(new Date()));
 
@@ -117,5 +120,5 @@ export function useJournal() {
     setToast(next.error ? "저장하지 못했어요. 설정에서 백업해 주세요." : "이전 기록으로 되돌렸어요.");
   }
 
-  return { journal, today, toast, setToast, commit, undo };
+  return { journal, lan, today, toast, setToast, commit, undo };
 }

@@ -1,10 +1,14 @@
 import { useRef, useState } from "react";
 import { parseStore, SAFETY_KEY, type Store } from "@/lib/scheduler";
+import { mergeJournals } from "@/lib/merge-journals";
+import { LanSettings } from "./lan-settings";
+import type { Lan } from "./use-lan";
 import { Icon } from "./icons";
 import { InstallPanel } from "./install";
 
 type SettingsProps = {
   store: Store;
+  lan: Lan;
   damaged?: string;
   today: string;
   restore: (store: Store) => boolean;
@@ -19,7 +23,7 @@ function readSafetyCopy() {
   }
 }
 
-export function Settings({ store, damaged, today, restore, undo }: SettingsProps) {
+export function Settings({ store, lan, damaged, today, restore, undo }: SettingsProps) {
   const input = useRef<HTMLInputElement>(null);
   const [previous] = useState(readSafetyCopy);
   const [reading, setReading] = useState(false);
@@ -54,22 +58,29 @@ export function Settings({ store, damaged, today, restore, undo }: SettingsProps
     }
   }
 
-  function confirmRestore() {
+  function confirmRestore(combine = false) {
     if (!preview) return;
     if (preview.current !== store) {
       setPreview(undefined);
       setError("확인하는 동안 기록이 바뀌었어요. 백업을 다시 선택해 주세요.");
-    } else if (!restore(preview.data)) {
+      return;
+    }
+    const merged = combine ? mergeJournals(null, store, preview.data) : null;
+    if (merged?.conflicts) {
+      setError("같은 번호의 습관 내용이 달라 합치지 않았어요. 양쪽 백업을 보관하고 기록을 확인해 주세요.");
+    } else if (!restore(merged?.store ?? preview.data)) {
       setError("복원할 수 없어요. 저장 공간과 다른 창의 변경 사항을 확인해 주세요. 기존 기록은 유지했어요.");
     }
   }
 
   return (
     <div className="settings">
+      {damaged === undefined && <LanSettings lan={lan} store={store}/>}
       <section>
         <h3>기록 백업과 복원</h3>
         <p>{damaged !== undefined
           ? "손상된 기록을 읽을 수 없어요. 복원 전에 원본 파일을 따로 저장해 주세요."
+          : lan.token ? "PC와 연결된 기록입니다. 교체와 삭제도 다른 기기에 반영돼요. 기존 웹사이트에서 받은 파일은 합치기로 가져오세요."
           : "기록은 이 브라우저에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 주세요."}</p>
         <div className="actions">
           <button type="button" className="secondary" onClick={download}>
@@ -111,7 +122,9 @@ export function Settings({ store, damaged, today, restore, undo }: SettingsProps
             <div className="actions">
               <button type="button" className="secondary"
                 onClick={() => { setPreview(undefined); setError(""); }}>취소</button>
-              <button type="button" className="primary" onClick={confirmRestore}>교체하고 복원</button>
+              {damaged === undefined && !!preview.data.habits.length &&
+                <button type="button" className="secondary" onClick={() => confirmRestore(true)}>기록 합치기</button>}
+              <button type="button" className="primary" onClick={() => confirmRestore()}>교체하고 복원</button>
             </div>
           </div>
         )}

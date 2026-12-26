@@ -1,0 +1,117 @@
+{
+  "WFWorkflowName": "오늘도 한 알",
+  "WFWorkflowClientRelease": "3.0",
+  "WFWorkflowClientVersion": "2605",
+  "WFWorkflowMinimumClientVersion": 900,
+  "WFWorkflowMinimumClientVersionString": "900",
+  "WFWorkflowTypes": ["NCWidget"],
+  "WFWorkflowInputContentItemClasses": [],
+  "WFWorkflowIcon": {
+    "WFWorkflowIconGlyphNumber": 61440,
+    "WFWorkflowIconStartColor": 2071128575
+  },
+  "WFWorkflowImportQuestions": [
+    {
+      "Category": "Parameter",
+      "ActionIndex": 0,
+      "ParameterKey": "WFTextActionText",
+      "Text": "이 습관의 PC 주소를 붙여 넣으세요. 본인 PC의 https 주소로 끝부분이 /api/shortcut인지 확인하세요.",
+      "DefaultValue": ""
+    },
+    {
+      "Category": "Parameter",
+      "ActionIndex": 1,
+      "ParameterKey": "WFTextActionText",
+      "Text": "이 습관의 단축어 전용 키를 붙여 넣으세요. 다른 사람에게 공유하지 마세요.",
+      "DefaultValue": ""
+    }
+  ],
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "6402B52F-E2A5-45D5-A891-0C51682E18F2",
+        "CustomOutputName": "PC 주소",
+        "WFTextActionText": ""
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "UUID": "CB1037C0-D9DC-4C52-84F7-87C16119503B",
+        "CustomOutputName": "습관 키",
+        "WFTextActionText": ""
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
+      "WFWorkflowActionParameters": {
+        "UUID": "45D36641-8099-47FC-9E34-EDCCFC413168",
+        "CustomOutputName": "기록 결과",
+        "WFURL": {
+          "WFSerializationType": "WFTextTokenString",
+          "Value": {
+            "string": "\ufffc",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ActionOutput",
+                "OutputUUID": "6402B52F-E2A5-45D5-A891-0C51682E18F2",
+                "OutputName": "PC 주소"
+              }
+            }
+          }
+        },
+        "WFHTTPMethod": "POST",
+        "WFHTTPBodyType": "JSON",
+        "WFJSONValues": {
+          "WFSerializationType": "WFDictionaryFieldValue",
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "WFSerializationType": "WFTextTokenString",
+                  "Value": { "string": "token" }
+                },
+                "WFValue": {
+                  "WFSerializationType": "WFTextTokenString",
+                  "Value": {
+                    "string": "\ufffc",
+                    "attachmentsByRange": {
+                      "{0, 1}": {
+                        "Type": "ActionOutput",
+                        "OutputUUID": "CB1037C0-D9DC-4C52-84F7-87C16119503B",
+                        "OutputName": "습관 키"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.notification",
+      "WFWorkflowActionParameters": {
+        "UUID": "5E27E753-97C5-4C39-8758-A9827CA3E7A5",
+        "WFNotificationActionTitle": "오늘도 한 알",
+        "WFNotificationActionSound": false,
+        "WFNotificationActionBody": {
+          "WFSerializationType": "WFTextTokenString",
+          "Value": {
+            "string": "\ufffc",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "Type": "ActionOutput",
+                "OutputUUID": "45D36641-8099-47FC-9E34-EDCCFC413168",
+                "OutputName": "기록 결과"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

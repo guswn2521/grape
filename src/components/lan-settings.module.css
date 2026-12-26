@@ -1,0 +1,9 @@
+.code { font-variant-numeric: tabular-nums; font-size: 30px; text-align: center; letter-spacing: 4px; }
+.widget { padding: 16px 0; border-block: 1px solid var(--line); }
+.widget summary { font-size: 18px; font-weight: 750; }
+.widget > * + * { margin-top: 14px; }
+.widget select, .copy input { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 10px; width: 100%; min-width: 0; font-size: 16px; }
+.widget > button, .widget > a { width: 100%; display: block; text-align: center; }
+.copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 9px; }
+.copy p { grid-column: 1/-1; }
+.copy input { margin-top: 5px; }

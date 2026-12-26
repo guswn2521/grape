@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/build-offline.mjs",
+    "build:pages": "bash scripts/build-pages.sh",
     "start": "node scripts/preview.mjs",
     "lint": "eslint",
     "test": "node --experimental-strip-types --test tests/*.test.mjs"

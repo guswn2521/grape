@@ -508,3 +508,43 @@ dialog::backdrop { background: #36223f57; backdrop-filter: blur(4px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.lan-chip {
+  display: flex;
+  min-height: 42px;
+  margin: -10px auto 18px;
+  padding: 7px 15px;
+  border-radius: 20px;
+  background: var(--pale);
+  color: var(--purple);
+  font-size: 14px;
+}
+
+.site-tools, .install-link, .home-downloads, .home-downloads a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.site-tools { justify-self: end; gap: 14px; }
+.install-link, .home-downloads a { gap: 6px; min-height: 44px; font-weight: 650; }
+.install-link { color: var(--purple); font-size: 15px; }
+.home-downloads {
+  flex-wrap: wrap;
+  column-gap: 25px;
+  color: #725e7e;
+  font-size: 14px;
+  margin: 26px auto 0;
+}
+.privacy + .home-downloads { margin-top: 6px; }
+.home-downloads a:last-child { color: var(--purple); gap: 2px; }
+.install-link:hover, .home-downloads a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 750px) {
+  .site-tools { gap: 9px; }
+  .install-link { font-size: 14px; gap: 4px; }
+  .home-downloads { column-gap: 16px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .install-link svg { display: none; }
+  .home-downloads { column-gap: 10px; }
+  .home-downloads a { gap: 3px; }
+}
